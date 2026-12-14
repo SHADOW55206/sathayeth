@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart & Furious — Clue Terminal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-top: 5px solid #0d9488;
+    border-radius: 12px;
+    max-width: 540px;
+    width: 100%;
+    padding: 28px 24px;
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.45);
+  }
+  .badge-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .code-badge {
+    background: #0d9488;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 5px 12px;
+    border-radius: 6px;
+    letter-spacing: 0.6px;
+  }
+  .step-tag {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .clue-text {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: #f1f5f9;
+    white-space: pre-line;
+    margin-bottom: 18px;
+  }
+  .math-box {
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 14px 16px;
+    text-align: center;
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #38bdf8;
+    margin-top: 10px;
+  }
+  .footer-note {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid #334155;
+    font-size: 0.78rem;
+    color: #94a3b8;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge-row">
+      <span class="code-badge" id="clue-code">LOADING...</span>
+      <span class="step-tag" id="clue-step">PTVA's Sathaye College</span>
+    </div>
+    <div class="clue-text" id="clue-body">Scan a valid trail QR code to reveal your clue.</div>
+    <div class="math-box" id="clue-math" style="display:none;"></div>
+    <div class="footer-note">Smart &amp; Furious &bull; Interdisciplinary Campus Expedition<br>round(...) = nearest integer (0.5 rounds upward)</div>
+  </div>
+
+  <script>
+    const CLUES = {"A-01": {"code": "A-01", "trail": "Trail A", "step": "Step 01", "text": "One who has crossed the threshold of the doctorate, yet still answers to the call of a captain. Seek the place where discipline marches beside scholarship.", "math": ""}, "A-02": {"code": "A-02", "trail": "Trail A", "step": "Step 02", "text": "Below the floor where smooth motion breaks into discrete steps,\nNature refuses to bargain in fractions of a leap.\nNo smaller coin of becoming can ever be spent or owed—\nThis grain of exchange is x, the threshold of every quantum road.", "math": "y = round(10³⁶ × x − 647)"}, "A-03": {"code": "A-03", "trail": "Trail A", "step": "Step 03", "text": "Seek the realm where the unseen outnumbers the visible, where entire worlds are measured in colonies and cultures.", "math": ""}, "A-04": {"code": "A-04", "trail": "Trail A", "step": "Step 04", "text": "A bridge built between the breath you can weigh in a palm\nAnd the invisible multitude dancing in silent calm;\nCount every twin of twelve-gram dust till both scales agree—\nThat legion of gathered ghosts is x, the crowd inside unity.", "math": "y = round(x / 10²³)"}, "B-01": {"code": "B-01", "trail": "Trail B", "step": "Step 01", "text": "Where the boundary between the living and the non-living becomes a question worth investigating.", "math": ""}, "B-02": {"code": "B-02", "trail": "Trail B", "step": "Step 02", "text": "A whisper of energy divided by the pulse of its own song,\nThe smallest stitch of change to which all sudden jumps belong;\nIt guards the gate where classical continuity must cease—\nLet this indivisible seed of action be x, and find your peace.", "math": "y = round(10³⁴ × x)"}, "B-03": {"code": "B-03", "trail": "Trail B", "step": "Step 03", "text": "The quiet kingdom whose architecture reaches for light, yet remains rooted in place.", "math": ""}, "B-04": {"code": "B-04", "trail": "Trail B", "step": "Step 04", "text": "Not the weight of a stone, nor the pull of a distant star,\nBut the patient haste with which the ground greets every fall from afar;\nMeasured where sea meets shore in standard stride of time and space—\nLet this quiet tug of home be x, and name the destined place.", "math": "y = round(x)"}, "C-01": {"code": "C-01", "trail": "Trail C", "step": "Step 01", "text": "Where the many forms of motion, adaptation, and instinct are studied without assuming that humanity is the measure of life.", "math": ""}, "C-02": {"code": "C-02", "trail": "Trail C", "step": "Step 02", "text": "Eight lanterns stand in a narrow row, each either lit or blind,\nWhere every step toward the left doubles the weight behind;\nRead x = 11011101 through lamps of 'is' and 'naught'—\nSum every glowing beacon's worth to find the room you sought.", "math": "y = (x) base 2 in base 10"}, "C-03": {"code": "C-03", "trail": "Trail C", "step": "Step 03", "text": "The present is a document written by events that can no longer be altered. Seek those who examine its earlier drafts.", "math": ""}, "C-04": {"code": "C-04", "trail": "Trail C", "step": "Step 04", "text": "Draw a horizon with neither corner nor end,\nWhere every wandering step must equally bend;\nDivide the rim's long journey by the straight path through its heart—\nThat endless, non-repeating shadow is x, where calculations start.", "math": "y = round(100 × x + 3)"}, "D-01": {"code": "D-01", "trail": "Trail D", "step": "Step 01", "text": "Two chambers stand apart from the main body, as though the institution had briefly forgotten to keep all its thoughts under one roof, sheltered beside a small patch of green.", "math": ""}, "D-02": {"code": "D-02", "trail": "Trail D", "step": "Step 02", "text": "A pure, unitless whisper woven from charge, light, and quantum grace,\nGoverning how tightly matter holds its own luminous embrace;\nTurn this pale coupling upside down to find an old sage's years—\nLet that dimensionless bond be x, until the room appears.", "math": "y = round((1 / x) − 22)"}, "D-03": {"code": "D-03", "trail": "Trail D", "step": "Step 03", "text": "The shape of the world is not the same as the shape of the projections we draw. Seek those who study the distance between the two.", "math": ""}, "D-04": {"code": "D-04", "trail": "Trail D", "step": "Step 04", "text": "An ancient wheel turns without a spoke or seam,\nRefusing every fraction of a rational dream;\nIts girth divided by its breadth escapes all finite art—\nTake this elusive shadow as x, and set the digits apart.", "math": "y = round(100 × x + 1)"}, "E-01": {"code": "E-01", "trail": "Trail E", "step": "Step 01", "text": "Where symbols are not merely written, but tested; where abstraction is asked to survive contact with computation.", "math": ""}, "E-02": {"code": "E-02", "trail": "Trail E", "step": "Step 02", "text": "The silent wall no burdened traveller can ever breach,\nWhere time itself stands frozen just beyond a mortal's reach;\nThe fastest courier through the void, in metres per single beat—\nLet this cosmic horizon be x, and make your count complete.", "math": "y = round(x / 10⁶) + 14"}, "E-03": {"code": "E-03", "trail": "Trail E", "step": "Step 03", "text": "An institution's memory does not reside in its oldest stone, but in the quiet hall where its accumulated words are indexed and retrieved.", "math": ""}, "E-04": {"code": "E-04", "trail": "Trail E", "step": "Step 04", "text": "Where uncertainty is not dismissed as ignorance, but given a language, a distribution, and a measure.", "math": ""}, "F-01": {"code": "F-01", "trail": "Trail F", "step": "Step 01", "text": "These twin chambers once served instruments that made light an object of measurement. Their former purpose has faded; their numeric names have not.", "math": ""}, "F-02": {"code": "F-02", "trail": "Trail F", "step": "Step 02", "text": "Walk once around a perfect ring and measure every stride,\nThen cut straight through its silent core from edge to opposite side;\nThe ratio of the round to straight is x, forever blind to scale—\nUnfold it in the formula below to finish this leg of the trail.", "math": "y = round(100 × x − 7)"}, "F-03": {"code": "F-03", "trail": "Trail F", "step": "Step 03", "text": "The hall where one voice may become many, and where an audience temporarily becomes a single listener.", "math": ""}, "F-04": {"code": "F-04", "trail": "Trail F", "step": "Step 04", "text": "The faintest whisper linking dust to galaxies afar,\nSo weak a magnet's smallest tug outshines a distant star;\nYet it bends the stage of space itself and holds the worlds in line—\nTake this shy coupling of all mass as x (in standard units fine).", "math": "y = round(10¹¹ × x + 97)"}, "G-01": {"code": "G-01", "trail": "Trail G", "step": "Step 01", "text": "Where a message must survive the journey from its source to an audience, and where the messenger is also part of the medium.", "math": ""}, "G-02": {"code": "G-02", "trail": "Trail G", "step": "Step 02", "text": "Marry the smallest coin of electric spark to a mole's vast caravan,\nAnd weigh the total current-debt a single valence bond must span;\nThe bridge between atomic count and macroscopic flow—\nLet this molar electric treasure be x (in SI units below).", "math": "y = round(x / 1000) + 113"}, "G-03": {"code": "G-03", "trail": "Trail G", "step": "Step 03", "text": "The discipline where the subject is not merely what is known, but how knowledge becomes transmissible.", "math": ""}, "G-04": {"code": "G-04", "trail": "Trail G", "step": "Step 04", "text": "Neither an ordinary classroom nor a full auditorium: a formal chamber where ideas are expected to meet across a table.", "math": ""}, "H-01": {"code": "H-01", "trail": "Trail H", "step": "Step 01", "text": "Where value is exchanged, recorded, audited, and sometimes disputed; where numbers become decisions.", "math": ""}, "H-02": {"code": "H-02", "trail": "Trail H", "step": "Step 02", "text": "A soft, silver-white wanderer that bursts into flame at water's kiss,\nYet tamed by a green poison, it seasons every dish;\nCount the captive protons locked inside its core—\nThat integer is x, which leads straight to your door.", "math": "y = x"}, "H-03": {"code": "H-03", "trail": "Trail H", "step": "Step 03", "text": "The most familiar territory is also the least directly observable: the mind that observes everything else.", "math": ""}, "H-04": {"code": "H-04", "trail": "Trail H", "step": "Step 04", "text": "As a glowing ember warms from cherry red to blinding white,\nIts brightest crest shifts steadily toward shorter waves of light;\nMultiply that crest by warmth, and one invariant stays—\nLet this thermal-spectral product be x (in SI units of rays).", "math": "y = round(10⁵ × x) + 16"}, "I-01": {"code": "I-01", "trail": "Trail I", "step": "Step 01", "text": "Beneath the hall where public voices gather, seek the subterranean quarters where uniformed discipline assembles.", "math": ""}, "I-02": {"code": "I-02", "trail": "Trail I", "step": "Step 02", "text": "Ask the self-growing base of continuous change:\n'To what quiet power must you climb across your range\nTo reach the first odd prime that follows two?'\nThat exponent is x—now see the sum through.", "math": "y = round(100 × x) + 6"}, "I-03": {"code": "I-03", "trail": "Trail I", "step": "Step 03", "text": "The living kingdom that turns solar photons into stored chemical possibility. Return to the study of its forms.", "math": ""}, "I-04": {"code": "I-04", "trail": "Trail I", "step": "Step 04", "text": "Divide a line so whole to greater part\nMirrors the greater to the lesser's heart;\nSubtract a single unit from this number and you find its own inverse—\nLet this proportion of spirals and shells be x within your verse.", "math": "y = round(100 × x) + 42"}, "J-01": {"code": "J-01", "trail": "Trail J", "step": "Step 01", "text": "Not every living system is rooted, and not every movement is voluntary. Seek those who study the mobile inhabitants of the living world.", "math": ""}, "J-02": {"code": "J-02", "trail": "Trail J", "step": "Step 02", "text": "Sum the discrete steps of the harmonic stair,\nThen subtract the smooth logarithm climbing beside it there;\nAs steps march toward infinity, a tiny shadow stays behind—\nThis elusive gap between discrete and smooth is x for you to find.", "math": "y = round(100 × x) + 49"}, "J-03": {"code": "J-03", "trail": "Trail J", "step": "Step 03", "text": "The sanctuary where the body is not an object of academic examination, but the reason immediate care is required.", "math": ""}, "J-04": {"code": "J-04", "trail": "Trail J", "step": "Step 04", "text": "Braid together the pull of worlds, the speed of light, and quantum grain,\nUntil all units melt into a single thread of length's domain;\nBelow this threshold, smooth geometry dissolves into quantum foam—\nLet this shortest possible stride in metres be x, and find your home.", "math": "y = round(10³⁷ × x) + 58"}, "K-01": {"code": "K-01", "trail": "Trail K", "step": "Step 01", "text": "Where a mathematical conjecture must eventually answer to an algorithmic and numerical experiment.", "math": ""}, "K-02": {"code": "K-02", "trail": "Trail K", "step": "Step 02", "text": "When the simplest atom's solitary electron leaps between allowed rungs,\nThe inverse wavelengths of its emitted colours sing in integer tongues;\nThe master scale-factor setting every spectral line's wavenumber (in inverse metres)—\nLet this atomic barcode constant be x, and count the metres.", "math": "y = round(x / 10⁵) + 103"}, "K-03": {"code": "K-03", "trail": "Trail K", "step": "Step 03", "text": "Where formal instructions become processes, and processes become executable logic inside a machine.", "math": ""}, "K-04": {"code": "K-04", "trail": "Trail K", "step": "Step 04", "text": "Take every odd number, square its face, and invert its worth,\nThen add and subtract them endlessly in alternating birth;\nBorn from combinatorics and the area under an inverse-tangent curve—\nThis quiet series limit (just under one) is x, the clue you must observe.", "math": "y = round(100 × x) − 87"}, "L-01": {"code": "L-01", "trail": "Trail L", "step": "Step 01", "text": "Where the familiar laws of nature are no longer merely accepted, but interrogated at a postgraduate research level.", "math": ""}, "L-02": {"code": "L-02", "trail": "Trail L", "step": "Step 02", "text": "Seek the positive irrational side of a square whose area equals the count of fingers on two human hands;\nSlightly above three, it bridges order of magnitude and geometric lands—\nLet this principal root be x, and let the formula command.", "math": "y = round(100 × x) + 5"}, "L-03": {"code": "L-03", "trail": "Trail L", "step": "Step 03", "text": "Here the human body is the instrument, and the contest itself is the experiment.", "math": ""}, "L-04": {"code": "L-04", "trail": "Trail L", "step": "Step 04", "text": "The invisible microbial world returns, but this time its questions are pursued at a postgraduate level.", "math": ""}, "M-01": {"code": "M-01", "trail": "Trail M", "step": "Step 01", "text": "Weave together gravity's whisper, light's ultimate pace, and the indivisible quantum of action,\nUntil all physical dimensions collapse into a single spatial fraction;\nThe smallest meaningful interval of distance in nature's architecture (in metres)—\nLet this fundamental scale be x, and compute what completes your features.", "math": "y = round(10³⁷ × x) + 58"}, "M-02": {"code": "M-02", "trail": "Trail M", "step": "Step 02", "text": "Where the arrangement of valence electrons is not the end of the question, but the beginning of advanced molecular synthesis.", "math": ""}, "M-03": {"code": "M-03", "trail": "Trail M", "step": "Step 03", "text": "Think of the unique positive number whose natural area under the hyperbola 1/t from unity equals exactly one,\nThe quiet anchor of every exponential law beneath the sun;\nSet this self-differentiating constant equal to x, and find where you must run.", "math": "y = round(100 × x) − 60"}, "M-04": {"code": "M-04", "trail": "Trail M", "step": "Step 04", "text": "The observer turns inward. Seek the discipline that studies the mind of the one who asks the questions.", "math": ""}, "N-01": {"code": "N-01", "trail": "Trail N", "step": "Step 01", "text": "The present is an effect whose causes have already occurred. Seek the discipline that reconstructs them.", "math": ""}, "N-02": {"code": "N-02", "trail": "Trail N", "step": "Step 02", "text": "Take the transcendental base whose rate of growth equals its own present size,\nAnd split its exponent cleanly in half so only its geometric mean survives;\nEvaluated at half-unity along the natural exponential curve—\nLet this half-power root be x, and calculate the room you deserve.", "math": "y = round(100 × x) + 52"}, "N-03": {"code": "N-03", "trail": "Trail N", "step": "Step 03", "text": "Where true patterns are separated from coincidence, and uncertainty is given a rigorous mathematical voice.", "math": ""}, "N-04": {"code": "N-04", "trail": "Trail N", "step": "Step 04", "text": "The final destination is neither a lecture hall nor a stage, but a formal chamber where separate lines of thought converge.", "math": ""}};
+
+    function renderClue() {
+      const hash = window.location.hash.replace("#", "").trim().toUpperCase();
+      const item = CLUES[hash];
+      if (!item) {
+        document.getElementById("clue-code").textContent = "INVALID CODE";
+        document.getElementById("clue-step").textContent = "ERROR";
+        document.getElementById("clue-body").textContent = "No active clue found for this QR code. Please verify you scanned the tag assigned to your trail.";
+        document.getElementById("clue-math").style.display = "none";
+        return;
+      }
+      document.getElementById("clue-code").textContent = item.code;
+      document.getElementById("clue-step").textContent = item.trail + " • " + item.step;
+      document.getElementById("clue-body").textContent = item.text;
+      const mathBox = document.getElementById("clue-math");
+      if (item.math && item.math.length > 0) {
+        mathBox.textContent = item.math;
+        mathBox.style.display = "block";
+      } else {
+        mathBox.style.display = "none";
+      }
+    }
+
+    window.addEventListener("hashchange", renderClue);
+    renderClue();
+  </script>
+</body>
+</html>
